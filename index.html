@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoteGuide AI - Smart Election Process Education Platform</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light" data-accessibility="default">
+
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">✓</div>
+        <span>VoteGuide AI</span>
+      </div>
+      
+      <ul class="nav-menu">
+        <a href="#dashboard" class="nav-item active" data-target="view-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#journey" class="nav-item" data-target="view-journey">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>My Journey</span>
+        </a>
+        <a href="#timeline" class="nav-item" data-target="view-timeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>Timeline</span>
+        </a>
+        <a href="#booth" class="nav-item" data-target="view-booth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Booth Finder</span>
+        </a>
+        <a href="#assistant" class="nav-item" data-target="view-assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>AI Assistant</span>
+        </a>
+        <a href="#learn" class="nav-item" data-target="view-learn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Learn & Myths</span>
+        </a>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="nav-item" id="open-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Topbar -->
+      <header class="topbar">
+        <h2 class="topbar-title" id="page-title">Dashboard</h2>
+        <div class="topbar-actions">
+          <button class="action-btn" title="Simulate Google Translate" id="btn-translate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><path d="M5 8l6 6"></path><path d="M4 14l6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="M22 22l-5-10-5 10"></path><path d="M14 18h6"></path></svg>
+          </button>
+          <button class="action-btn" id="btn-theme-toggle" title="Toggle Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" class="theme-icon-dark"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="views-wrapper">
+        
+        <!-- View: Dashboard -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="dashboard-grid">
+            
+            <div class="card glass hero-card">
+              <div>
+                <h1 class="hero-title">Welcome to VoteGuide AI</h1>
+                <p class="hero-subtitle">Your personalized, stress-free path to understanding elections and casting your vote confidently.</p>
+              </div>
+              <div class="score-circle-container">
+                <div class="score-circle" id="readiness-circle">
+                  <div class="score-inner">
+                    <span id="readiness-score-text">0%</span>
+                  </div>
+                </div>
+                <div>
+                  <h3>Election Readiness</h3>
+                  <p class="text-muted" style="font-size: 0.9rem;">Complete your journey to reach 100%</p>
+                  <button class="btn btn-primary" style="margin-top: 0.5rem; padding: 0.5rem 1rem;" onclick="document.querySelector('[data-target=\'view-journey\']').click()">Improve Score</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card glass alert-card">
+              <div class="alert-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                Upcoming: Voter Registration Deadline
+              </div>
+              <p class="text-muted">Ensure your details are updated by the deadline. Required for first-time voters.</p>
+              <div class="calendar-integration">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Added to Google Calendar
+              </div>
+            </div>
+
+            <div class="card glass alert-card danger">
+              <div class="alert-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Action Required: Verify ID
+              </div>
+              <p class="text-muted">You need to carry a valid Government ID to the polling station.</p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- View: Journey -->
+        <section id="view-journey" class="view-section">
+          <div class="card glass journey-container">
+            <div id="journey-quiz">
+              <div class="journey-question">
+                <h2>Let's build your personalized guide</h2>
+                <p class="text-muted">What do you need help with the most?</p>
+              </div>
+              <div class="options-grid">
+                <div class="card option-card" onclick="generateJourney('first-time')">
+                  <span style="font-size: 2rem;">🆕</span>
+                  <h3>I'm a first-time voter</h3>
+                  <p class="text-muted" style="font-size: 0.8rem;">Need step-by-step guidance</p>
+                </div>
+                <div class="card option-card" onclick="generateJourney('polling-day')">
+                  <span style="font-size: 2rem;">🗓️</span>
+                  <h3>Polling Day Guidance</h3>
+                  <p class="text-muted" style="font-size: 0.8rem;">What to do on the day</p>
+                </div>
+                <div class="card option-card" onclick="generateJourney('registration')">
+                  <span style="font-size: 2rem;">📝</span>
+                  <h3>Registration Help</h3>
+                  <p class="text-muted" style="font-size: 0.8rem;">Am I registered? How to apply</p>
+                </div>
+                <div class="card option-card" onclick="generateJourney('education')">
+                  <span style="font-size: 2rem;">📚</span>
+                  <h3>General Education</h3>
+                  <p class="text-muted" style="font-size: 0.8rem;">Learn how elections work</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="journey-roadmap" class="roadmap">
+              <h2 style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                Your Voting Roadmap 
+                <button class="btn btn-outline" style="padding: 0.5rem;" onclick="resetJourney()">Start Over</button>
+              </h2>
+              <div id="roadmap-steps">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Timeline -->
+        <section id="view-timeline" class="view-section">
+          <div class="card glass">
+            <h2 style="margin-bottom: 1rem;">Election Timeline Tracker</h2>
+            <p class="text-muted" style="margin-bottom: 2rem;">Stay updated with key dates for the upcoming election.</p>
+            
+            <div class="timeline-wrapper">
+              <div class="timeline-item completed">
+                <div class="timeline-marker"></div>
+                <div class="timeline-date">Phase 1 • Registration Opens</div>
+                <div class="timeline-content">Voter registration portal opens for new applicants and updates.</div>
+              </div>
+              <div class="timeline-item completed">
+                <div class="timeline-marker"></div>
+                <div class="timeline-date">Phase 2 • Candidate Announcement</div>
+                <div class="timeline-content">Official list of contesting candidates is published.</div>
+              </div>
+              <div class="timeline-item active">
+                <div class="timeline-marker"></div>
+                <div class="timeline-date">Phase 3 • Registration Deadline (Upcoming)</div>
+                <div class="timeline-content">Last day to register or update voter details. Ensure your name is on the electoral roll.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-date">Phase 4 • Polling Day</div>
+                <div class="timeline-content">Cast your vote at your designated polling station. Time: 7:00 AM - 6:00 PM.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-date">Phase 5 • Results Declaration</div>
+                <div class="timeline-content">Counting of votes and declaration of elected representatives.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Booth Finder -->
+        <section id="view-booth" class="view-section">
+          <div class="card glass">
+            <h2>Find Your Polling Booth</h2>
+            <p class="text-muted" style="margin-bottom: 1.5rem;">Enter your area details to locate your designated voting center.</p>
+            
+            <form id="booth-form" class="search-container" onsubmit="event.preventDefault(); simulateMapSearch();">
+              <div class="input-group">
+                <label>City / District</label>
+                <input type="text" class="input-field" placeholder="e.g. New York" required>
+              </div>
+              <div class="input-group">
+                <label>Locality / Area</label>
+                <input type="text" class="input-field" placeholder="e.g. Downtown" required>
+              </div>
+              <div class="input-group">
+                <label>PIN / Zip Code</label>
+                <input type="text" class="input-field" placeholder="e.g. 10001" required>
+              </div>
+              <div class="input-group" style="display: flex; align-items: flex-end;">
+                <button type="submit" class="btn btn-primary" style="width: 100%; height: 46px;">Locate Booth</button>
+              </div>
+            </form>
+
+            <div id="map-simulation" class="map-simulation">
+              <div class="map-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Google Maps Simulation
+              </div>
+              <div class="map-area"></div>
+              <div class="booth-details">
+                <div>
+                  <h3 style="color: var(--primary-color);">Central Community Hall</h3>
+                  <p class="text-muted">123 Main Street, Downtown</p>
+                  <p style="margin-top: 0.5rem; font-weight: 600;">Distance: ~1.2 km</p>
+                </div>
+                <div>
+                  <h4>Required Documents:</h4>
+                  <ul class="text-muted" style="margin-left: 1.5rem; font-size: 0.9rem;">
+                    <li>Voter ID Card</li>
+                    <li>OR Driving License</li>
+                    <li>OR Passport</li>
+                  </ul>
+                  <button class="btn btn-secondary" style="margin-top: 1rem; padding: 0.5rem; width: 100%; font-size: 0.9rem;">Get Directions (Simulated)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Assistant -->
+        <section id="view-assistant" class="view-section">
+          <div class="chat-container">
+            <div class="chat-header">
+              <svg class="gemini-icon" viewBox="0 0 24 24"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"/></svg>
+              <div>
+                <h3 style="margin:0;">Gemini Election Assistant</h3>
+                <p style="margin:0; font-size: 0.8rem; opacity: 0.8;">Powered by Google AI (Simulation)</p>
+              </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+              <div class="message bot">
+                Hello! I'm your Election Assistant. I can help you understand the voting process, requirements, and rules in simple terms. How can I help you today?
+              </div>
+            </div>
+
+            <div class="quick-prompts">
+              <button class="btn btn-outline quick-prompt-btn" onclick="sendChat('What documents are required to vote?')">What documents are required?</button>
+              <button class="btn btn-outline quick-prompt-btn" onclick="sendChat('Can I vote if I am 18 tomorrow?')">Can I vote if I am 18?</button>
+              <button class="btn btn-outline quick-prompt-btn" onclick="sendChat('What happens inside the polling booth?')">What happens inside the booth?</button>
+            </div>
+
+            <form class="chat-input-area" onsubmit="event.preventDefault(); handleChatSubmit();">
+              <input type="text" id="chat-input" class="input-field" placeholder="Ask any election related question..." autocomplete="off">
+              <button type="submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- View: Learn -->
+        <section id="view-learn" class="view-section">
+          <div style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1.5rem;">Myth vs Fact</h2>
+            <div class="myths-grid">
+              <div class="myth-card">
+                <div class="myth-inner">
+                  <div class="myth-front">
+                    <div class="myth-label">Myth</div>
+                    <h3>"Voting takes the entire day."</h3>
+                    <p class="text-muted" style="font-size: 0.8rem; margin-top: 1rem;">Hover to reveal fact</p>
+                  </div>
+                  <div class="myth-back">
+                    <div class="myth-label">Fact</div>
+                    <h3>"Wait times depend on the center."</h3>
+                    <p class="text-muted" style="font-size: 0.9rem;">Usually it takes less than 30 minutes. Going early helps avoid lines!</p>
+                  </div>
+                </div>
+              </div>
+              <div class="myth-card">
+                <div class="myth-inner">
+                  <div class="myth-front">
+                    <div class="myth-label">Myth</div>
+                    <h3>"My single vote doesn't matter."</h3>
+                    <p class="text-muted" style="font-size: 0.8rem; margin-top: 1rem;">Hover to reveal fact</p>
+                  </div>
+                  <div class="myth-back">
+                    <div class="myth-label">Fact</div>
+                    <h3>"Every vote counts."</h3>
+                    <p class="text-muted" style="font-size: 0.9rem;">Many local elections are decided by a margin of handful of votes.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="myth-card">
+                <div class="myth-inner">
+                  <div class="myth-front">
+                    <div class="myth-label">Myth</div>
+                    <h3>"I need a physical voter card to vote."</h3>
+                    <p class="text-muted" style="font-size: 0.8rem; margin-top: 1rem;">Hover to reveal fact</p>
+                  </div>
+                  <div class="myth-back">
+                    <div class="myth-label">Fact</div>
+                    <h3>"Other IDs are accepted."</h3>
+                    <p class="text-muted" style="font-size: 0.9rem;">If your name is on the roll, you can use Passport, Driving License, or Aadhar.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="margin-bottom: 1.5rem;">Educational Resources</h2>
+            <div class="learn-grid">
+              <div class="card glass learn-card">
+                <div style="height: 150px; background: linear-gradient(135deg, #fceabb, #f8b500); border-radius: 12px; margin-bottom: 1rem; display:flex; align-items:center; justify-content:center;">
+                  <span style="font-size: 3rem;">🗳️</span>
+                </div>
+                <h3>How Voting Machines Work</h3>
+                <p class="text-muted" style="font-size: 0.9rem; margin: 0.5rem 0 1rem 0;">A simple guide to understanding Electronic Voting Machines (EVMs).</p>
+                <button class="btn btn-outline" style="width: 100%">Read Article</button>
+              </div>
+              <div class="card glass learn-card">
+                <div style="height: 150px; background: linear-gradient(135deg, #a8ff78, #78ffd6); border-radius: 12px; margin-bottom: 1rem; display:flex; align-items:center; justify-content:center;">
+                  <span style="font-size: 3rem;">✅</span>
+                </div>
+                <h3>Checklist for Polling Day</h3>
+                <p class="text-muted" style="font-size: 0.9rem; margin: 0.5rem 0 1rem 0;">What to pack, what to wear, and what to expect at the station.</p>
+                <button class="btn btn-outline" style="width: 100%">View Checklist</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="card glass settings-modal">
+      <div class="settings-header">
+        <h2 style="margin: 0;">Accessibility & Settings</h2>
+        <button class="action-btn" id="close-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="settings-group">
+        <label>
+          <div>
+            <strong>High Contrast Mode</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted)">Improves visibility for visually impaired</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-contrast">
+            <span class="slider"></span>
+          </label>
+        </label>
+        <label>
+          <div>
+            <strong>Large Text Mode</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted)">Increases base font size across app</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-largetext">
+            <span class="slider"></span>
+          </label>
+        </label>
+        <label>
+          <div>
+            <strong>Simple Language Mode</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted)">Simplifies complex election jargon</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </label>
+      </div>
+      
+      <p style="font-size: 0.8rem; text-align: center; color: var(--text-muted); margin-top: 1rem;">
+        VoteGuide AI • Hackathon Submission
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
